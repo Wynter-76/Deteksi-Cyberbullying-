@@ -1,0 +1,10 @@
+-r requirements.txt
+pandas>=2.0
+matplotlib>=3.7
+seaborn>=0.13
+pytest>=7.4
+# Untuk fine-tuning IndoBERT (Fase 3 di Colab / lokal):
+# transformers>=4.40
+# torch>=2.1
+# datasets>=2.18
+# accelerate>=0.29

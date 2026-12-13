@@ -90,3 +90,12 @@ def test_indobert_prediction_and_highlight(monkeypatch):
     assert b"CYBERBULLYING" in resp.data
     assert b"<mark class='hl-danger'>Muka kayak keset</mark>" in resp.data
 
+
+def test_vercel_entrypoint_and_static_css():
+    from api.index import app as vercel_app
+
+    client = vercel_app.test_client()
+    css_resp = client.get("/static/style.css")
+    assert css_resp.status_code == 200
+    assert b"background" in css_resp.data
+

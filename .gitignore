@@ -18,7 +18,8 @@ results/cache/
 *.pt
 *.bin
 *.safetensors
-models/
+models/*
+!models/baseline_tfidf_logreg.joblib
 
 # Data sensitif mentah jika belum disamarkan
 # (Jangan commit chat pribadi yang belum disamarkan!)

@@ -4,7 +4,6 @@ import sys
 
 import joblib
 import numpy as np
-import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report, f1_score
@@ -54,6 +53,8 @@ def build_pipeline() -> Pipeline:
 
 
 def train_and_save() -> Pipeline:
+    import pandas as pd
+
     os.makedirs(MODEL_DIR, exist_ok=True)
     df_train = pd.read_csv(os.path.join(PROCESSED_DIR, "train.csv"))
     df_valid = pd.read_csv(os.path.join(PROCESSED_DIR, "valid.csv"))

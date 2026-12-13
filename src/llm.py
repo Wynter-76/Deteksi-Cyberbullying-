@@ -116,9 +116,12 @@ def _load_cache(cache_path: str = CACHE_PATH) -> Dict[str, Dict[str, Any]]:
 
 
 def _append_cache(key: str, response: Dict[str, Any], cache_path: str = CACHE_PATH) -> None:
-    os.makedirs(os.path.dirname(cache_path), exist_ok=True)
-    with open(cache_path, "a", encoding="utf-8") as f:
-        f.write(json.dumps({"key": key, "response": response}, ensure_ascii=False) + "\n")
+    try:
+        os.makedirs(os.path.dirname(cache_path), exist_ok=True)
+        with open(cache_path, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"key": key, "response": response}, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
 
 
 def parse_llm_json(raw_text: str) -> Dict[str, Any]:
