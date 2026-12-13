@@ -1,0 +1,11 @@
+# Dependensi ringan khusus deploy web gratis (mis. Render Free 512 MB RAM)
+# Memakai Baseline TF-IDF + Gemini LLM agar tidak terkena batas RAM PyTorch/IndoBERT
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+flask>=3.0
+gunicorn>=21.2
+python-dotenv>=1.0
+google-genai>=1.0
+requests>=2.31
+joblib>=1.3

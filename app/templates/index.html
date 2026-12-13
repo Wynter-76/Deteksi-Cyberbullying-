@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deteksi Cyberbullying Komentar</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Deteksi Cyberbullying Komentar</h1>
+      <p>Cek komentar TikTok/Instagram pakai model lokal (IndoBERT / TF-IDF) dan penjelasan LLM.</p>
+    </header>
+
+    <section class="card">
+      <form method="POST" action="/">
+        <label for="comment">Komentar</label>
+        <textarea
+          id="comment"
+          name="comment"
+          rows="4"
+          placeholder="Tempel komentar di sini..."
+        >{{ comment }}</textarea>
+
+        <div class="contoh-row">
+          <span>Contoh:</span>
+          <button type="button" class="btn-contoh" onclick="isiContoh('Woyyy muka lu kayak ampela, jelek bgt sih!!')">Body shaming</button>
+          <button type="button" class="btn-contoh" onclick="isiContoh('Keren banget bang editingnya rapi, lanjut terus ya!')">Komentar aman</button>
+          <button type="button" class="btn-contoh" onclick="isiContoh('Video ini gak jelek kok, cuma suaranya agak pelan sedikit')">Kritik sopan</button>
+        </div>
+
+        <div class="row-controls">
+          <div>
+            <label for="model_choice">Model Lokal</label>
+            <select id="model_choice" name="model_choice">
+              <option value="indobert" {% if model_choice == 'indobert' %}selected{% endif %}>IndoBERT</option>
+              <option value="baseline" {% if model_choice == 'baseline' %}selected{% endif %}>Baseline TF-IDF</option>
+            </select>
+          </div>
+          <div>
+            <label for="prompt_type">Prompt LLM</label>
+            <select id="prompt_type" name="prompt_type">
+              <option value="P3" {% if prompt_type == 'P3' %}selected{% endif %}>P3 - Checklist</option>
+              <option value="P2" {% if prompt_type == 'P2' %}selected{% endif %}>P2 - Few-Shot</option>
+              <option value="P1" {% if prompt_type == 'P1' %}selected{% endif %}>P1 - Zero-Shot</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="cek-llm">
+          <input type="checkbox" name="use_llm" {% if use_llm %}checked{% endif %}>
+          Pakai analisis LLM (alasan &amp; saran)
+        </label>
+
+        <button type="submit" class="btn-submit">Cek Komentar</button>
+      </form>
+
+      {% if error_msg %}
+        <div class="msg msg-error">{{ error_msg }}</div>
+      {% endif %}
+      {% if warning_msg %}
+        <div class="msg msg-warn">{{ warning_msg }}</div>
+      {% endif %}
+    </section>
+
+    {% if result %}
+    <section class="card">
+      <div class="hasil-atas">
+        <div>
+          <span class="label-kecil">Hasil {{ result.local_model_name }}</span>
+          <div class="status-bar">
+            <span class="badge {{ 'badge-merah' if result.label == 'bullying' else 'badge-hijau' }}">
+              {{ 'CYBERBULLYING' if result.label == 'bullying' else 'AMAN' }}
+            </span>
+            <span class="skor">Confidence: {{ result.confidence_pct }}%</span>
+          </div>
+        </div>
+        <div class="pembanding">
+          <div>IndoBERT: {{ result.bert_label }} ({{ result.bert_conf_pct }}%)</div>
+          <div>TF-IDF: {{ result.baseline_label }} ({{ result.baseline_conf_pct }}%)</div>
+        </div>
+      </div>
+
+      <div class="bagian">
+        <h3>Teks Komentar</h3>
+        <div class="kotak-teks">{{ result.highlighted_html | safe }}</div>
+        <p class="teks-bersih">Hasil preprocessing: <code>{{ result.cleaned }}</code></p>
+      </div>
+
+      <div class="bagian">
+        <h3>Hasil LLM ({{ prompt_type }})</h3>
+        {% if result.llm and not result.llm.ok %}
+          <div class="msg msg-warn">
+            Mode cadangan lokal aktif: {{ result.llm.alasan }}
+          </div>
+        {% endif %}
+
+        <table class="tabel-hasil">
+          <tr>
+            <th>Label LLM</th>
+            <td>{{ result.llm.label if result.llm and result.llm.label else 'Fallback lokal' }}</td>
+          </tr>
+          <tr>
+            <th>Kategori</th>
+            <td>{{ result.llm.kategori if result.llm else '-' }}</td>
+          </tr>
+          <tr>
+            <th>Alasan</th>
+            <td>{{ result.llm.alasan if result.llm else '-' }}</td>
+          </tr>
+          <tr>
+            <th>Saran Moderasi</th>
+            <td>{{ result.llm.saran_moderasi if result.llm else '-' }}</td>
+          </tr>
+          {% if result.llm and result.llm.alternatif_sopan and result.llm.alternatif_sopan != '-' %}
+          <tr>
+            <th>Alternatif Sopan</th>
+            <td>{{ result.llm.alternatif_sopan }}</td>
+          </tr>
+          {% endif %}
+        </table>
+      </div>
+    </section>
+    {% endif %}
+  </main>
+
+  <script>
+    function isiContoh(teks) {
+      document.getElementById("comment").value = teks;
+    }
+  </script>
+</body>
+</html>

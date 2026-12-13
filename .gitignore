@@ -1,0 +1,27 @@
+# Rahasia & environment
+.env
+*.key
+
+# Python & IDE
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.vscode/
+.idea/
+
+# Cache LLM & model berat lokal
+results/llm_cache.jsonl
+results/cache/
+*.pt
+*.bin
+*.safetensors
+models/
+
+# Data sensitif mentah jika belum disamarkan
+# (Jangan commit chat pribadi yang belum disamarkan!)
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,269 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0d0d0d;
+  color: #e5e5e5;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 720px;
+  margin: 32px auto;
+  padding: 0 16px 40px;
+}
+
+.header {
+  margin-bottom: 18px;
+}
+
+.header h1 {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  color: #ffffff;
+}
+
+.header p {
+  margin: 0;
+  color: #a3a3a3;
+  font-size: 0.92rem;
+}
+
+.card {
+  background: #171717;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #e5e5e5;
+}
+
+textarea,
+select {
+  width: 100%;
+  background: #0d0d0d;
+  color: #ffffff;
+  border: 1px solid #333333;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.94rem;
+}
+
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #666666;
+}
+
+.contoh-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 14px;
+  font-size: 0.84rem;
+  color: #a3a3a3;
+}
+
+.btn-contoh {
+  background: #222222;
+  color: #d4d4d4;
+  border: 1px solid #333333;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.btn-contoh:hover {
+  background: #2e2e2e;
+}
+
+.row-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 540px) {
+  .row-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cek-llm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  color: #d4d4d4;
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+
+.cek-llm input {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-submit {
+  background: #ffffff;
+  color: #0d0d0d;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-submit:hover {
+  background: #e5e5e5;
+}
+
+.msg {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+}
+
+.msg-error {
+  background: #2b1414;
+  border: 1px solid #6b2222;
+  color: #fca5a5;
+}
+
+.msg-warn {
+  background: #29200e;
+  border: 1px solid #6b4e16;
+  color: #fde68a;
+}
+
+.hasil-atas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.label-kecil {
+  display: block;
+  font-size: 0.8rem;
+  color: #a3a3a3;
+  margin-bottom: 4px;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.badge-hijau {
+  background: #143320;
+  color: #86efac;
+  border: 1px solid #1f5c36;
+}
+
+.badge-merah {
+  background: #3b1414;
+  color: #fca5a5;
+  border: 1px solid #7f2323;
+}
+
+.skor {
+  font-size: 0.92rem;
+  color: #e5e5e5;
+}
+
+.pembanding {
+  font-size: 0.84rem;
+  color: #a3a3a3;
+  text-align: right;
+}
+
+.bagian {
+  margin-top: 16px;
+}
+
+.bagian h3 {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  color: #ffffff;
+}
+
+.kotak-teks {
+  background: #0d0d0d;
+  border: 1px solid #2e2e2e;
+  border-radius: 6px;
+  padding: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+mark.hl-danger {
+  background: #5c1919;
+  color: #fee2e2;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.teks-bersih {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: #888888;
+}
+
+.teks-bersih code {
+  color: #d4d4d4;
+}
+
+.tabel-hasil {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+.tabel-hasil th,
+.tabel-hasil td {
+  border: 1px solid #2a2a2a;
+  padding: 9px 11px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabel-hasil th {
+  width: 150px;
+  background: #121212;
+  color: #a3a3a3;
+  font-weight: 600;
+}
+
+.tabel-hasil td {
+  background: #0d0d0d;
+  color: #e5e5e5;
+}
