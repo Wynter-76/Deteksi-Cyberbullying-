@@ -65,6 +65,7 @@ def highlight_phrases(raw_text: str, phrases: list[str]) -> str:
 
 
 @app.route("/", methods=["GET", "POST"])
+@app.route("/api/index", methods=["GET", "POST"])
 def index():
     context = {
         "comment": "",
